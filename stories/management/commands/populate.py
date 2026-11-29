@@ -107,7 +107,7 @@ class Command(BaseCommand):
 
     def populate_reviews(self):
         for story in Story.objects.all():
-            if random() < 0.7 or story.id == 1:  # 75% chance to create reviews for a story
+            if random() < 0.5 or story.id == 1:  # 50% chance to create reviews for a story
                 for user in User.objects.exclude(id=story.author.id):
                     Review.objects.create(
                         user=user,
