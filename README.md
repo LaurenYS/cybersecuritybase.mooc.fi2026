@@ -199,6 +199,8 @@ Django alredy provides a secure password hasher by default, so the fix is to com
 > This is because if we don't do it, the users that have already been created in the database will still have their passwords stored in plaintext (still very vulnerables).
 >
 > But more important, that they won't be able to log in to the system because their passwords are stored in plaintext and the system is using a secure password hasher so they won't match.
+>
+> To do this, first you need to go to `/stories/migrations/0002_migrate_plaintext_passwords.py.txt` and remove the `.txt` extension from the file name. Then run the following command `python manage.py migrate stories` (with the server stopped).
 
 Here is how the passwords are stored in the database before and after the fix:
 
