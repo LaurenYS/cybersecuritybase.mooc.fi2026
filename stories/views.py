@@ -62,7 +62,7 @@ def addStoryView(request):
 def reviewsView(request, username):
 
     # FLAW 1: How to fix it? (Step 1/2) Comment out the above raw SQL query
-    # (lines 69-74) and uncomment the following code block (lines 76-80)
+    # (lines 68-73) and uncomment the following code block (lines 75-79)
 
     # Connect to the database and execute the raw SQL query
     query = "SELECT stories_review.id, user_id, story_id, rate FROM stories_review INNER JOIN auth_user ON stories_review.user_id = auth_user.id WHERE auth_user.username = '%s'" % username
@@ -79,7 +79,7 @@ def reviewsView(request, username):
     #     reviews = []
 
     # FLAW 2: How to fix it? (Step 1/1) Uncomment the following code block
-    # (lines 84-85)
+    # (lines 83-84)
     # if username != request.user.username:
     #     reviews = []
 
@@ -125,7 +125,7 @@ def addReviewView(request):
 def deleteReviewView(request):
 
     # FLAW 5: How to fix it? (Step 1/2) Uncomment the following code block
-    # (lines 131-132) and change the method from GET to POST in the line 134.
+    # (lines 130-131) and change the method from GET to POST in the line 133.
 
     # if request.method != "POST":
     #     return HttpResponse("Invalid request method.", status=405)

@@ -185,7 +185,7 @@ In that case, the attacker would only get the "method" to know if a password is 
 
 #### C. How to fix flaw 4
 
-Django alredy provides a secure password hasher by default, so the fix is to comment the [line 135](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/config/settings.py#L135) in `settings.py` and uncomment the [line 136](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/config/settings.py#L136). This can be seen in the following screenshots.
+Django alredy provides a secure password hasher by default, so the fix is to comment out the [line 144](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/config/settings.py#L144) in `settings.py` and uncomment the [line 145](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/config/settings.py#L145). This can be seen in the following screenshots.
 
 > [!NOTE]
 >
@@ -209,7 +209,7 @@ Here is how the passwords are stored in the database before and after the fix:
 
 #### A. Exact source link pinpointing flaw 5
 
-- [stories/views.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/views.py#L128-L134)
+- [stories/views.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/views.py#L43-L49)
 
 - [stories/templates/stories/index.html](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/templates/index.html#L60-L64)
 
