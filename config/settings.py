@@ -141,6 +141,6 @@ LOGOUT_REDIRECT_URL = "/"
 # .txt extension from the file name. Then run the following command
 # `python manage.py migrate stories`.
 PASSWORD_HASHERS = [
-    # "stories.hasher.PlaintextPasswordHasher",
-    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    "stories.hasher.PlaintextPasswordHasher",
+    # "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
