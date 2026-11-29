@@ -84,7 +84,8 @@ DATABASES = {
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
-# FLAW 3: How to fix it? Uncomment the following code block (lines XXX-XXX)
+# FLAW 3: How to fix it? (Step 1/1) Uncomment the following code block
+# (lines 89-102)
 # AUTH_PASSWORD_VALIDATORS = [
 #     {
 #         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -129,12 +130,17 @@ MAILERS = {
 }
 
 LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "/"  # Or "/" to redirect to the homepage
+LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 
-# FLAW 4: How to fix it? Comment the following line (line XXX) and uncomment
-# the next one (line XXX):
+# FLAW 4: How to fix it? (Step 1/2) Comment out line 142 and uncomment line 143.
+#
+# Step 2/2 is "update" the passwords already stored in the database to use
+# the new PBKDF2PasswordHasher. To do this, go to the file
+# /stories/migrations/0002_migrate_plaintext_passwords.py.txt and remove the
+# .txt extension from the file name. Then run the following command
+# `python manage.py migrate stories`.
 PASSWORD_HASHERS = [
-    "stories.hasher.PlaintextPasswordHasher",
-    # "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    # "stories.hasher.PlaintextPasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]

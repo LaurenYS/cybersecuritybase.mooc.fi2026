@@ -57,8 +57,11 @@
                     <input type="hidden" name="story_id" value="{{ story.id }}"/>
                 </form>
 
-                <form id="delete-form-{{ story.id }}" action="/stories/delete-review/" method="POST">
-                    {% csrf_token %}
+                <form id="delete-form-{{ story.id }}" action="/stories/delete-review/" method="GET">
+                  <!-- FLAW 5: How to fix it? (Step 2/2) Add CSRF protection
+                  (uncomment the following line and change the method to POST
+                  in the line above) -->
+                    <!-- {% csrf_token %} -->
                     <input type="hidden" name="story_id" value="{{ story.id }}"/>
                 </form>
 

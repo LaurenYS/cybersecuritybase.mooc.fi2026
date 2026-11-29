@@ -61,26 +61,28 @@ def addStoryView(request):
 
 @login_required
 def reviewsView(request, username):
-    query = "SELECT stories_review.id, user_id, story_id, rate FROM stories_review INNER JOIN auth_user ON stories_review.user_id = auth_user.id WHERE auth_user.username = '%s'" % username
+
+    # FLAW 1: How to fix it? (Step 1/2) Comment out the above raw SQL query
+    # (lines 69-74) and uncomment the following code block (lines 76-80)
 
     # Connect to the database and execute the raw SQL query
+    query = "SELECT stories_review.id, user_id, story_id, rate FROM stories_review INNER JOIN auth_user ON stories_review.user_id = auth_user.id WHERE auth_user.username = '%s'" % username
+
     with sqlite3.connect("db.sqlite3") as conn:
         cursor = conn.cursor()
         cursor.execute(query)
         reviews = cursor.fetchall()
 
-    # FLAW 1: How to fix it? Uncomment the following code block (lines XXX-XXX)
-    # (the reviews variable is overwritten in the patch, there is no need to
-    # comment the previous code):
     # try:
     #     user = User.objects.get(username=username)
     #     reviews = Review.objects.filter(user=user)
     # except User.DoesNotExist:
     #     reviews = []
 
-    # FLAW 2: How to fix it? Uncomment the following code block (lines XXX-XXX)
-    if username != request.user.username:
-        reviews = []
+    # FLAW 2: How to fix it? (Step 1/1) Uncomment the following code block
+    # (lines 84-85)
+    # if username != request.user.username:
+    #     reviews = []
 
     return render(request, "reviews.html", {
         "username": username,
@@ -122,16 +124,26 @@ def addReviewView(request):
 
 @login_required
 def deleteReviewView(request):
-    story_id = request.POST.get("story_id")
+
+    # FLAW 5: How to fix it? (Step 1/2) Uncomment the following code block
+    # (lines 131-132) and change the method from GET to POST in the line 134.
+
+    # if request.method != "POST":
+    #     return HttpResponse("Invalid request method.", status=405)
+
+    story_id = request.GET.get("story_id")
 
     try:
+        user = User.objects.get(username=request.user.username)
         story = Story.objects.get(id=story_id)
-        review = Review.objects.get(user=request.user, story=story)
+        review = Review.objects.get(user=user, story=story)
         review.delete()
+    except User.DoesNotExist:
+        return HttpResponse("You can only delete your own reviews.", status=403)
     except Story.DoesNotExist:
-        return HttpResponse("Story not found.", status=404)
+        return HttpResponse("You cannot delete a non-existent review.", status=404)
     except Review.DoesNotExist:
-        return HttpResponse("Review not found.", status=404)
+        return HttpResponse("You cannot delete a non-existent review.", status=404)
 
     return redirect("/")
 
