@@ -1,8 +1,6 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-    <head>
-        <title>Reviews</title>
-    </head>
+{% extends "base_generic.html" %}
+
+{% block style %}
     <style>
         table, th, td {
           border:1px solid black;
@@ -10,9 +8,11 @@
           padding: 8px;
         }
     </style>
+{% endblock %}
 
-    <body>
-        <h1>Reviews of {{ username }}</h1>
+{% block content %}
+        <h2>Reviews of {{ username }}</h2>
+
         <table>
             <tr>
                 <th>Review ID</th>
@@ -35,5 +35,4 @@
                 </tr>
             {% endfor %}
         </table>
-    </body>
-</html>
+{% endblock %}

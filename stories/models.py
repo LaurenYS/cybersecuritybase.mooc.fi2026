@@ -40,8 +40,4 @@ class Review(models.Model):
                 fields=["user", "story"], name="one_review_per_user_per_story"
             ),
         ]
-        ordering = ["story__author__username", "story__title", "rate"]
-
-# This is only needed for "save" all the stolen information. In real world, this would be sent to an external server or database.
-# class Mail(models.Model):
-# 	content = models.TextField()
+        ordering = ["story__id", "user__username"]

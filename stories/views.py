@@ -9,7 +9,6 @@ from django.db import models
 import sqlite3
 
 from stories.models import Story, Review
-# from stories.models import Mail
 
 # Create your views here.
 def homePageView(request):
@@ -146,14 +145,3 @@ def deleteReviewView(request):
         return HttpResponse("You cannot delete a non-existent review.", status=404)
 
     return redirect("/")
-
-# @csrf_exempt
-# def mailView(request):
-
-#     if request.method == "POST":
-#         Mail.objects.create(content=request.body.decode('utf-8'))
-#         print(request.body.decode('utf-8'))
-
-#     return render(request, "mail.html", context={
-#         "mails": Mail.objects.all()
-#     })

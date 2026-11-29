@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>Reviews</title>
+        {% block style %}{% endblock %}
+    </head>
+
+    <body>
+        <h1> Storyteller APP</h1>
+
+        {% if user.is_authenticated %}
+            <p>Welcome, <b>{{ user.username }}</b>!</p>
+
+            <form action='/accounts/logout/' method="POST">
+                {% csrf_token %}
+                <input type="submit" value="Logout"/>
+            </form>
+
+            <ul>
+                <li><a href="/stories/">Stories</a></li>
+                <li><a href="/stories/reviews/{{ user.username }}">All my reviews</a></li>
+            </ul>
+        {% endif %}
+
+        {% block content %} {% endblock %}
+    </body>
+</html>

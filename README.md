@@ -14,7 +14,7 @@ LINK: https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026
 
 2. Navigate to root directory of the project (the directory which contains this README file).
 
-    It is assumed that you have Python 3.8 or higher installed in your system. If not, please install it first.
+    It is assumed that you have Python 3.12 or higher installed in your system. If not, please install it first.
 
 3. Use the command `make setup` to create a virtual environment, install the dependencies in `requirements.txt`, and populate the database with sample data.
 
@@ -26,11 +26,13 @@ LINK: https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026
 
 It is a simple Django web application that allows users to create stories and rate them. The reviews should be annonymous, so that only the user that wrote the review can see the rate they gave to a story. The average rate of a story is shown to all logged-in users, but the individual rates are hidden.
 
-All the functionalities described above are mean to be used only by logged-in users.
+All the functionalities described above are meant to be used only by logged-in users.
 
 ## Flaws
 
 I used the [2021 OWASP Top 10 Web Application Security Risks](https://top10.owasp.org/2021/) as my reference.
+
+**NOTE**: The screenshots of the fixing of an specific flaw are taken after only fixing that flaw, without fixing the other flaws (**only one flaw is fixed at a time**). This is to show that the fix of a specific flaw doesn't depend on the fix of another flaw.
 
 ---
 
@@ -38,7 +40,7 @@ I used the [2021 OWASP Top 10 Web Application Security Risks](https://top10.owas
 
 #### A. Exact source link pinpointing flaw 1
 
-- [stories/views.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/views.py#L65-L80)
+- [stories/views.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/views.py#L64-L79)
 
 - [stories/templates/stories/reviews.html](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/templates/reviews.html#L25-L34)
 
@@ -60,15 +62,15 @@ With a logged-in user, sending a `GET` request to the endpoint `/stories/reviews
 
 Here's a screenshot of the website after exploiting the SQL injection flaw:
 
-![SQL Injection Flaw before fix](screenshots/flaw-1-before-3.png)
+![SQL Injection Flaw before fix](screenshots/flaw-1-before-1.png)
 
 #### C. How to fix flaw 1
 
 The fix for this flaw is to use Django's ORM instead of raw SQL queries. This can be done by replacing the raw SQL query with a Django query that uses the `username` parameter in a safe way.
 
-Here are the two files that need to be modified in order to fix this flaw with the before and after screenshots of the code:
+<!-- Here are the two files that need to be modified in order to fix this flaw with the before and after screenshots of the code: -->
 
-- [stories/views.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/views.py#L69)
+<!-- - [stories/views.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/views.py#L69)
 
     ![Views FILE before fix](screenshots/flaw-1-before-1.png)
 
@@ -78,11 +80,11 @@ Here are the two files that need to be modified in order to fix this flaw with t
 
     ![Reviews HTML FILE before fix](screenshots/flaw-1-before-2.png)
 
-    ![Reviews HTML FILE after fix](screenshots/flaw-1-after-2.png)
+    ![Reviews HTML FILE after fix](screenshots/flaw-1-after-2.png) -->
 
-Lastly, here's a screenshot of the same URL after fixing the SQL injection flaw, which now returns the list of reviews of the user `' AND '1'='0' UNION SELECT id, username, password, is_superuser FROM auth_user --` (a malicious username).
+Here's a screenshot of the same URL after fixing the SQL injection flaw, which now returns the list of reviews of the user `' AND '1'='0' UNION SELECT id, username, password, is_superuser FROM auth_user --` (a malicious username).
 
-![SQL Injection Flaw after fix](screenshots/flaw-1-after-3.png)
+![SQL Injection Flaw after fix](screenshots/flaw-1-after-1.png)
 
 ---
 
@@ -90,7 +92,7 @@ Lastly, here's a screenshot of the same URL after fixing the SQL injection flaw,
 
 #### A. Exact source link pinpointing flaw 2
 
-- [stories/views.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/views.py#L82-L85)
+- [stories/views.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/views.py#L81-L84)
 
 #### B. Description of flaw 2
 
@@ -98,11 +100,9 @@ Even after fixing the SQL injection flaw (see [flaw 1](#flaw-1a03-injection)), a
 
 **How to exploit it?** Any logged-in user can retrieve the reviews of any other user in the system by sending a `GET` request to the endpoint `/stories/reviews/<username>` with the username of the user whose reviews they want to retrieve.
 
-Here we will supose that we are logged in as the user `user1` and we still be able to retrieve the reviews of the user `alice` by sending a `GET` request to the endpoint `/stories/reviews/alice`.
+Here we will supose that we are logged in as the user `user1` and we still be able to retrieve the reviews of the user `alice` by sending a `GET` request to the `/stories/reviews/alice` endpoint.
 
-![Logged in as admin](screenshots/flaw-2-before-2.png)
-
-![Broken Access Control Flaw before fix](screenshots/flaw-2-before-3.png)
+![Broken Access Control Flaw before fix](screenshots/flaw-2-before-1.png)
 
 #### C. How to fix flaw 2
 
@@ -114,15 +114,15 @@ The easiest way to fix this flaw is to check whether the logged-in user is the s
 
 Instead of raising a 403 Forbidden error, I returned an empty list of reviews because a 403 error would let an attacker check whether a user exists in the system.
 
-Here's the code before and after the fix:
+<!-- Here's the code before and after the fix:
 
 ![Views FILE before fix](screenshots/flaw-2-before-1.png)
 
-![Views FILE after fix](screenshots/flaw-2-after-1.png)
+![Views FILE after fix](screenshots/flaw-2-after-1.png) -->
 
-Lastly, here's is the try of getting Alice's reviews after fixing the broken access control flaw, which now returns an empty list of reviews.
+Here's the try of getting Alice's reviews after fixing the broken access control flaw, which now returns an empty list of reviews.
 
-![Broken Access Control Flaw after fix](screenshots/flaw-2-after-2.png)
+![Broken Access Control Flaw after fix](screenshots/flaw-2-after-1.png)
 
 ***A brief comment:** if we only fixed this flaw (and not the SQL injection one), a SQL injection would be more difficult to exploit, but still possible if an attacker creates a new user with a username the same as the injection query (see [flaw 1](#flaw-1-a03-injection)).*
 
@@ -142,25 +142,26 @@ After populating the database with sample data, here is a screenshot of the admi
 
 For populating the database with sample data, I used a custom management command which can be run as `python3 manage.py populate`.
 
-![Identification and Authentication Failures Flaw before fix](screenshots/flaw-3-before-2.png)
+![Identification and Authentication Failures Flaw before fix](screenshots/flaw-3-before-1.png)
 
 #### C. How to fix flaw 3
 
 In a default Django project, the system already has a password validation system that checks for weak passwords. However, in this project, I disabled it in order to make it easier to test the system.
 
-So the fix for this flaw is to enable again the password validation system in Django by uncommenting the lines 89-102 in `settings.py`. Here are the screenshots of the code before and after the fix:
+So the fix for this flaw is to enable again the password validation system in Django by uncommenting the [lines 89-102](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/config/settings.py#L89-L102) in `settings.py`.
+<!-- Here are the screenshots of the code before and after the fix:
 
 ![Settings FILE before fix](screenshots/flaw-3-before-1.png)
 
-![Settings FILE after fix](screenshots/flaw-3-after-1.png)
+![Settings FILE after fix](screenshots/flaw-3-after-1.png) -->
 
 Some of the password validators that Django provides are the password being too short, being too common (compared to a list of common passwords), being entirely numeric, or being too similar to the user's personal information.
 
 Custom validators, such as, for example, checking if the password has at least one uppercase letter or one special character, can also be added to the system. But for this fix, I just enabled the default password validators that Django provides.
 
-After fixint it, and running again the populate command (which cleans the database before populating it), here is a screenshot of the admin panel showing the users's passwords. As we can see, there are less users in the system because some of them had weak passwords and were not created in the database.
+After fixing it, and running again the populate command (which cleans the database before populating it), here is a screenshot of the admin panel showing the users's passwords. As we can see, there are less users in the system because some of them had weak passwords and were not created in the database.
 
-![Identification and Authentication Failures Flaw after fix](screenshots/flaw-3-after-2.png)
+![Identification and Authentication Failures Flaw after fix](screenshots/flaw-3-after-1.png)
 
 ---
 
@@ -170,7 +171,9 @@ After fixint it, and running again the populate command (which cleans the databa
 
 - [PlaintextPasswordHasher (stories/hasher.py)](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/hasher.py#L4-L25)
 
-- [config/settings.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/settings.py#L136-L146)
+- [config/settings.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/conifg/settings.py#L136-L146)
+
+- [stories/migrations/0002_migrate_plaintext_passwords.py.txt](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/migrations/0002_migrate_plaintext_passwords.py.txt)
 
 #### B. Description of flaw 4
 
@@ -182,17 +185,9 @@ In that case, the attacker would only get the "method" to know if a password is 
 
 #### C. How to fix flaw 4
 
-Django alredy provides a secure password hasher by default, so the fix is to comment the [line 135](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/settings.py#L135) in `settings.py` and uncomment the [line 136](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/settings.py#L136). This can be seen in the following screenshots.
+Django alredy provides a secure password hasher by default, so the fix is to comment the [line 135](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/config/settings.py#L135) in `settings.py` and uncomment the [line 136](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/config/settings.py#L136). This can be seen in the following screenshots.
 
-*(Before the fix)*
-
-![Settings FILE before fix](screenshots/flaw-4-before-1.png)
-
-*(After the fix)*
-
-![Settings FILE after fix](screenshots/flaw-4-after-1.png)
-
-> [!NOTE] IMPORTANT NOTE:
+> [!NOTE]
 >
 > To make the fix correctly, we need an **aditional step**. We need to **migrate** the database after changing the password hasher.
 >
@@ -204,9 +199,9 @@ Django alredy provides a secure password hasher by default, so the fix is to com
 
 Here is how the passwords are stored in the database before and after the fix:
 
-![Cryptographic Failures Flaw before fix](screenshots/flaw-4-before-2.png)
+![Cryptographic Failures Flaw before fix](screenshots/flaw-4-before-1.png)
 
-![Cryptographic Failures Flaw after fix](screenshots/flaw-4-after-2.png)
+![Cryptographic Failures Flaw after fix](screenshots/flaw-4-after-1.png)
 
 ---
 
@@ -227,7 +222,7 @@ The system is vulnerable to CSRF attacks because the form that deletes a review 
 ```HTML
 <html>
   <body>
-    <img src="http://localhost:8000/stories/delete-review/?story_id=1&amp;" alt="">
+    <img src="http://localhost:8000/stories/delete-review/?story_id=1;" alt="">
   </body>
 </html>
 ```
@@ -248,16 +243,44 @@ Instead, to test the file manually, do the following steps.
 [...]"
 ```
 
+Here's is the flow of the CSRF attack:
+
+  1. Alredy having logged in as the user `admin`, we can see the review for the story with id `1`.
+
+  ![CSRF Flaw before fix (1/3)](screenshots/flaw-5-before-1.png)
+
+  2. In the HTTP server running in port `9000`, we open the file `csrf.html` which contains the malicious code that will delete the review for the story with id `1`.
+
+  ![CSRF Flaw before fix (2/3)](screenshots/flaw-5-before-2.png)
+
+  3. Reload the original page where we are logged in as the user `admin` and we can see that the review for the story with id `1` has been deleted.
+
+  ![CSRF Flaw before fix (3/3)](screenshots/flaw-5-before-3.png)
+
 #### C. How to fix flaw 5
 
 To fix this flaw, we need to change the method of the HTML form that deletes a review from `GET` to `POST` and add the CSRF protection token in the form.
 
-![Index HTML FILE before fix](screenshots/flaw-5-before-1.png)
+<!-- ![Index HTML FILE before fix](screenshots/flaw-5-before-1.png)
 
-![Index HTML FILE after fix](screenshots/flaw-5-after-1.png)
+![Index HTML FILE after fix](screenshots/flaw-5-after-1.png) -->
 
 Also, we need to change the view that handles the deletion of a review to only accept `POST` requests.
 
-![Views FILE before fix](screenshots/flaw-5-before-2.png)
+<!-- ![Views FILE before fix](screenshots/flaw-5-before-2.png)
 
-![Views FILE after fix](screenshots/flaw-5-after-2.png)
+![Views FILE after fix](screenshots/flaw-5-after-2.png) -->
+
+Here's the same workflow of the CSRF attack after fixing the flaw, which now doesn't delete the review for the story with id `1`. Steps 1 and 2 are identical to the steps before fixing the flaw, but step 3 is different because the review for the story with id `1` has not been deleted.
+
+  1. Alredy having logged in as the user `admin`, we can see the review for the story with id `1` (which name is `The poisoned cookie`).
+
+  ![CSRF Flaw after fix (1/3)](screenshots/flaw-5-after-1.png)
+
+  2. In the HTTP server running in port `9000`, we open the file `csrf.html` which contains the malicious code that will try to delete the review for the story with id `1`.
+
+  ![CSRF Flaw after fix (2/3)](screenshots/flaw-5-after-2.png)
+
+  3. Reload the original page where we are logged in as the user `admin` and we can see that the review for the story with id `1` has not been deleted.
+
+  ![CSRF Flaw after fix (3/3)](screenshots/flaw-5-after-3.png)
