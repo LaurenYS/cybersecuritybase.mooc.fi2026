@@ -40,7 +40,7 @@ def homePageView(request):
         "stories": stories,
         "sstories": sstories,
     })
-
+# SORRY!. IF YOU'RE HERE AFTER FOLLOWING THE LINK OF THE ESSAY FOR FLAW 5. I MADE A MISTAKE, THE REAL LINK IS https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/views.py#L127-L133
 @login_required
 def addStoryView(request):
     if request.method == "POST":
