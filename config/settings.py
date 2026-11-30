@@ -133,7 +133,7 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 
-# FLAW 4: How to fix it? (Step 1/2) Comment out line 142 and uncomment line 143.
+# FLAW 4: How to fix it? (Step 1/2) Comment out line 144 and uncomment line 145.
 #
 # Step 2/2 is "update" the passwords already stored in the database to use
 # the new PBKDF2PasswordHasher. To do this, go to the file
