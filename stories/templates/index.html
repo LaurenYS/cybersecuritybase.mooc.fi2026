@@ -56,7 +56,7 @@
                           type="number" name="rate" min="0" max="5"
                           value="{{ story.my_rate|default_if_none:'' }}" required
                           style="width: 50px; box-sizing: border-box;">
-
+                <!-- SORRY AGAIN!. IF YOU'RE HERE AFTER FOLLOWING THE LINK OF THE ESSAY FOR FLAW 5. I MADE A MISTAKE, THE CORRECT LINK IS https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/templates/index.html#L43-L49 -->
                     <input type="submit" form="review-form-{{ story.id }}"
                           value="{% if story.my_rate is not None %}Update Review{% else %}Add Review{% endif %}"/>
 
