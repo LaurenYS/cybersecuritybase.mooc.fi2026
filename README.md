@@ -180,9 +180,10 @@ Here is how the passwords are stored in the database before and after the fix:
 
 #### A. Exact source link pinpointing flaw 5
 
-- [stories/views.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/views.py#L43-L49)
+- [stories/views.py](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/views.py#L127-L133)
 
-- [stories/templates/index.html](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/templates/index.html#L60-L64)
+
+- [stories/templates/index.html](https://github.com/LaurenYS/cybersecuritybase.mooc.fi2026/blob/main/stories/templates/index.html#L43-L49)
 
 #### B. Description of flaw 5
 
